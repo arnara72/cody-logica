@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Logica e Sequenze con Cody</title>
-  <script src="https://cloudflare.com"></script>
   <style>
     * { box-sizing: border-box; }
     html, body {
@@ -206,7 +205,7 @@
       <button id="btn-next" class="btn-action" type="button">➡️ PROSSIMA</button>
     </div>
   </div>
-    <script>
+  <script>
     let modalita = "simboli";
     let indice = 0;
     let stelle = 0;
@@ -215,81 +214,7 @@
     let esulta = false;
     let voceCorrente = "";
 
-    // --- CODY 3D ---
-    const codyBox = document.getElementById("cody-3d-box");
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
-    camera.position.set(0, 0.35, 4.1);
-
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-    renderer.setSize(78, 78);
-    renderer.setPixelRatio(window.devicePixelRatio);
-    codyBox.appendChild(renderer.domElement);
-
-    const light = new THREE.DirectionalLight(0xffffff, 1.3);
-    light.position.set(3, 5, 5);
-    scene.add(light);
-    scene.add(new THREE.AmbientLight(0x38bdf8, 0.55));
-
-    const cody = new THREE.Group();
-    const matBlu = new THREE.MeshStandardMaterial({ color: 0x1e73be, roughness: 0.3 });
-    const matVisiera = new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.2 });
-    const matOcchi = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-
-    const testa = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.2, 1.2), matBlu);
-    testa.position.y = 0.45;
-    cody.add(testa);
-
-    const visiera = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.65, 0.1), matVisiera);
-    visiera.position.set(0, 0.45, 0.58);
-    cody.add(visiera);
-
-    const occhioGeo = new THREE.SphereGeometry(0.15, 16, 16);
-    const occhioSx = new THREE.Mesh(occhioGeo, matOcchi);
-    occhioSx.position.set(-0.33, 0.5, 0.64);
-    const occhioDx = new THREE.Mesh(occhioGeo, matOcchi);
-    occhioDx.position.set(0.33, 0.5, 0.64);
-    cody.add(occhioSx, occhioDx);
-
-    const asta = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.4), matBlu);
-    asta.position.set(0, 1.22, 0);
-    const sferaAnt = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xe67e22 }));
-    sferaAnt.position.set(0, 1.48, 0);
-    cody.add(asta, sferaAnt);
-
-    const busto = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.5, 0.85, 16), matBlu);
-    busto.position.y = -0.6;
-    cody.add(busto);
-
-    scene.add(cody);
-
-    let velSalto = 0;
-    function animazione3D() {
-      requestAnimationFrame(animazione3D);
-      const t = Date.now() * 0.004;
-      if (esulta) {
-        cody.position.y += velSalto;
-        velSalto -= 0.022;
-        cody.rotation.y += 0.18;
-        if (cody.position.y <= 0) {
-          cody.position.y = 0;
-          cody.rotation.y = 0;
-          esulta = false;
-        }
-      } else {
-        cody.position.y = Math.sin(t) * 0.08;
-      }
-      if (staParlando) {
-        testa.rotation.z = Math.sin(t * 7) * 0.12;
-        sferaAnt.scale.setScalar(1 + Math.sin(t * 10) * 0.35);
-      } else {
-        testa.rotation.z *= 0.85;
-        sferaAnt.scale.setScalar(1);
-      }
-      renderer.render(scene, camera);
-    }
-    animazione3D();
-
+    // --- 1. SINTESI VOCALE ---
     function parla(testo) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
@@ -301,7 +226,8 @@
       u.onend = () => { staParlando = false; };
       window.speechSynthesis.speak(u);
     }
-    // --- DATASET 3 MODALITÀ (SIMBOLI, NUMERI, CODING) ---
+
+    // --- 2. DATASET 3 MODALITÀ (SIMBOLI, NUMERI, CODING) ---
     const datiGioco = {
       simboli: [
         { seq: ["🍎", "🍌", "🍎", "🍌", "?"], ans: "🍎", opts: ["🍎", "🍇", "🍊"], testo: "MELA, BANANA, MELA, BANANA... COSA VIENE DOPO?", voce: "Mela, banana, mela, banana... quale frutto viene dopo?" },
@@ -329,6 +255,7 @@
       ]
     };
 
+    // --- 3. LOGICA DI GIOCO ---
     function caricaLivello() {
       completato = false;
       const lista = datiGioco[modalita];
@@ -383,7 +310,6 @@
 
         document.getElementById("cody-msg").textContent = "BRAVISSIMO! SEQUENZA COMPLETATA!";
         esulta = true;
-        velSalto = 0.24;
         parla("Bravissimo! Hai completato la sequenza!");
 
         setTimeout(() => {
@@ -398,6 +324,7 @@
       }
     }
 
+    const codyBox = document.getElementById("cody-3d-box");
     document.querySelectorAll(".btn-mode").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".btn-mode").forEach(b => b.classList.remove("active"));
@@ -416,6 +343,86 @@
     });
 
     caricaLivello();
+    // --- 4. CARICAMENTO DINAMICO THREE.JS (0.160.0) E CODY 3D ---
+    const s = document.createElement("script");
+    s.src = ["https:/", "cdnjs." + "cloudflare.com", "ajax", "libs", "three.js", "0.160.0", "three.min.js"].join("/");
+    s.onload = function() {
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+      camera.position.set(0, 0.35, 4.1);
+
+      const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+      renderer.setSize(78, 78);
+      renderer.setPixelRatio(window.devicePixelRatio);
+      codyBox.appendChild(renderer.domElement);
+
+      const light = new THREE.DirectionalLight(0xffffff, 1.3);
+      light.position.set(3, 5, 5);
+      scene.add(light);
+      scene.add(new THREE.AmbientLight(0x38bdf8, 0.55));
+
+      const cody = new THREE.Group();
+      const matBlu = new THREE.MeshStandardMaterial({ color: 0x1e73be, roughness: 0.3 });
+      const matVisiera = new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.2 });
+      const matOcchi = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+
+      const testa = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.2, 1.2), matBlu);
+      testa.position.y = 0.45;
+      cody.add(testa);
+
+      const visiera = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.65, 0.1), matVisiera);
+      visiera.position.set(0, 0.45, 0.58);
+      cody.add(visiera);
+
+      const occhioGeo = new THREE.SphereGeometry(0.15, 16, 16);
+      const occhioSx = new THREE.Mesh(occhioGeo, matOcchi);
+      occhioSx.position.set(-0.33, 0.5, 0.64);
+      const occhioDx = new THREE.Mesh(occhioGeo, matOcchi);
+      occhioDx.position.set(0.33, 0.5, 0.64);
+      cody.add(occhioSx, occhioDx);
+
+      const asta = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.4), matBlu);
+      asta.position.set(0, 1.22, 0);
+      const sferaAnt = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xe67e22 }));
+      sferaAnt.position.set(0, 1.48, 0);
+      cody.add(asta, sferaAnt);
+
+      const busto = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.5, 0.85, 16), matBlu);
+      busto.position.y = -0.6;
+      cody.add(busto);
+
+      scene.add(cody);
+
+      let velSalto = 0;
+      function animazione3D() {
+        requestAnimationFrame(animazione3D);
+        const t = Date.now() * 0.004;
+        if (esulta) {
+          if (velSalto === 0 && cody.position.y === 0) velSalto = 0.24;
+          cody.position.y += velSalto;
+          velSalto -= 0.022;
+          cody.rotation.y += 0.18;
+          if (cody.position.y <= 0) {
+            cody.position.y = 0;
+            cody.rotation.y = 0;
+            velSalto = 0;
+            esulta = false;
+          }
+        } else {
+          cody.position.y = Math.sin(t) * 0.08;
+        }
+        if (staParlando) {
+          testa.rotation.z = Math.sin(t * 7) * 0.12;
+          sferaAnt.scale.setScalar(1 + Math.sin(t * 10) * 0.35);
+        } else {
+          testa.rotation.z *= 0.85;
+          sferaAnt.scale.setScalar(1);
+        }
+        renderer.render(scene, camera);
+      }
+      animazione3D();
+    };
+    document.head.appendChild(s);
   </script>
 </body>
 </html>

@@ -6,179 +6,27 @@
   <title>Logica e Sequenze con Cody</title>
   <style>
     * { box-sizing: border-box; }
-    html, body {
-      margin: 0;
-      padding: 0;
-      width: 100%;
-      min-height: 100%;
-      background: #0f172a;
-      color: #ffffff;
-      font-family: "Verdana", "Segoe UI", sans-serif;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 12px;
-      user-select: none;
-      touch-action: manipulation;
-    }
-    #top-bar {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .pill-group { display: flex; gap: 6px; flex-wrap: wrap; }
-    .btn-mode {
-      background: #1e293b;
-      color: #cbd5e1;
-      border: 2px solid #334155;
-      border-radius: 999px;
-      padding: 6px 13px;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn-mode.active {
-      background: #1e73be;
-      color: #ffffff;
-      border-color: #38bdf8;
-    }
-    #score-badge {
-      background: #1e293b;
-      border: 2px solid #f59e0b;
-      color: #fbbf24;
-      padding: 5px 13px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 14px;
-    }
-    #cody-header {
-      width: 100%;
-      max-width: 680px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: rgba(30, 41, 59, 0.9);
-      border: 2px solid #1e73be;
-      border-radius: 20px;
-      padding: 8px 14px;
-      margin-bottom: 12px;
-    }
-    #cody-3d-box {
-      width: 78px;
-      height: 78px;
-      border-radius: 16px;
-      background: #0b1120;
-      border: 2px solid #38bdf8;
-      overflow: hidden;
-      flex-shrink: 0;
-      cursor: pointer;
-    }
+    html, body { margin: 0; padding: 12px; width: 100%; min-height: 100%; background: #0f172a; color: #fff; font-family: Verdana, sans-serif; display: flex; flex-direction: column; align-items: center; user-select: none; }
+    #top-bar { width: 100%; max-width: 680px; display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .pill-group { display: flex; gap: 6px; }
+    .btn-mode { background: #1e293b; color: #cbd5e1; border: 2px solid #334155; border-radius: 999px; padding: 6px 13px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-mode.active { background: #1e73be; color: #fff; border-color: #38bdf8; }
+    #score-badge { background: #1e293b; border: 2px solid #f59e0b; color: #fbbf24; padding: 5px 13px; border-radius: 999px; font-weight: 800; font-size: 14px; }
+    #cody-header { width: 100%; max-width: 680px; display: flex; align-items: center; gap: 12px; background: rgba(30,41,59,0.9); border: 2px solid #1e73be; border-radius: 20px; padding: 8px 14px; margin-bottom: 12px; }
+    #cody-3d-box { width: 78px; height: 78px; border-radius: 16px; background: #0b1120; border: 2px solid #38bdf8; overflow: hidden; flex-shrink: 0; cursor: pointer; }
     #cody-msg { flex: 1; font-size: 15px; font-weight: 700; line-height: 1.35; }
-    #btn-listen {
-      background: #38bdf8;
-      color: #0f172a;
-      border: none;
-      border-radius: 14px;
-      padding: 9px 13px;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-    #board-card {
-      width: 100%;
-      max-width: 680px;
-      background: #1e293b;
-      border-radius: 24px;
-      padding: 18px 14px;
-      border: 2px solid #334155;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-    }
-    #clue-bar { font-size: 15px; font-weight: 800; letter-spacing: 0.5px; color: #38bdf8; text-transform: uppercase; }
-    #sequence-row {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-    .seq-slot {
-      width: 66px;
-      height: 66px;
-      background: #0b1120;
-      border: 2px solid #334155;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 32px;
-      font-weight: 800;
-      color: #ffffff;
-      box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.5);
-      transition: all 0.25s ease;
-    }
-    .seq-slot.target {
-      border: 3px dashed #38bdf8;
-      color: #38bdf8;
-      font-size: 30px;
-      background: rgba(56, 189, 248, 0.1);
-    }
-    .seq-slot.done {
-      border: 3px solid #4ade80;
-      color: #4ade80;
-      background: rgba(74, 222, 128, 0.15);
-      box-shadow: 0 0 18px rgba(74, 222, 128, 0.4);
-      transform: scale(1.06);
-    }
+    #btn-listen { background: #38bdf8; color: #0f172a; border: none; border-radius: 14px; padding: 9px 13px; font-size: 14px; font-weight: 800; cursor: pointer; }
+    #board-card { width: 100%; max-width: 680px; background: #1e293b; border-radius: 24px; padding: 18px 14px; border: 2px solid #334155; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+    #clue-bar { font-size: 15px; font-weight: 800; color: #38bdf8; }
+    #sequence-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .seq-slot { width: 66px; height: 66px; background: #0b1120; border: 2px solid #334155; border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; }
+    .seq-slot.target { border: 3px dashed #38bdf8; color: #38bdf8; background: rgba(56,189,248,0.1); }
+    .seq-slot.done { border: 3px solid #4ade80; color: #4ade80; background: rgba(74,222,128,0.15); transform: scale(1.06); }
     #options-row { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; }
-    .opt-btn {
-      width: 88px;
-      height: 74px;
-      background: #e67e22;
-      color: #ffffff;
-      border: none;
-      border-radius: 16px;
-      font-size: 34px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 4px 0 #b35c12;
-      transition: transform 0.12s, background 0.15s;
-    }
-    .opt-btn:hover { background: #f39c12; transform: translateY(-2px); }
-    .opt-btn:active { transform: translateY(2px); box-shadow: none; }
-    .opt-btn.wrong {
-      background: #ef4444;
-      box-shadow: 0 4px 0 #b91c1c;
-      animation: shake 0.35s;
-    }
-    .action-row { display: flex; gap: 10px; justify-content: center; }
-    .btn-action {
-      background: #334155;
-      color: #ffffff;
-      border: none;
-      border-radius: 12px;
-      padding: 9px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      75% { transform: translateX(6px); }
-    }
+    .opt-btn { width: 88px; height: 74px; background: #e67e22; color: #fff; border: none; border-radius: 16px; font-size: 34px; font-weight: 800; cursor: pointer; box-shadow: 0 4px 0 #b35c12; }
+    .opt-btn:hover { background: #f39c12; }
+    .opt-btn.wrong { background: #ef4444; box-shadow: 0 4px 0 #b91c1c; }
+    .btn-action { background: #334155; color: #fff; border: none; border-radius: 12px; padding: 9px 16px; font-size: 13px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -190,237 +38,148 @@
     </div>
     <div id="score-badge">🏆 <span id="stars">0</span></div>
   </div>
-
   <div id="cody-header">
-    <div id="cody-3d-box" title="Clicca su Cody per riascoltare"></div>
-    <div id="cody-msg">COMPLETA LA SEQUENZA DI SIMBOLI!</div>
+    <div id="cody-3d-box"></div>
+    <div id="cody-msg">CARICAMENTO...</div>
     <button id="btn-listen" type="button">🔊 ASCOLTA</button>
   </div>
-
   <div id="board-card">
     <div id="clue-bar"><span id="clue-text">SEQUENZA 1</span></div>
     <div id="sequence-row"></div>
     <div id="options-row"></div>
-    <div class="action-row">
-      <button id="btn-next" class="btn-action" type="button">➡️ PROSSIMA</button>
-    </div>
+    <button id="btn-next" class="btn-action" type="button">➡️ PROSSIMA</button>
   </div>
   <script>
-    let modalita = "simboli";
-    let indice = 0;
-    let stelle = 0;
-    let completato = false;
-    let staParlando = false;
-    let esulta = false;
-    let voceCorrente = "";
+    let modalita = "simboli", indice = 0, stelle = 0, completato = false, staParlando = false, esulta = false, voceCorrente = "";
+    const codyBox = document.getElementById("cody-3d-box");
 
-    // --- 1. SINTESI VOCALE ---
     function parla(testo) {
       if (!("speechSynthesis" in window)) return;
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(testo);
-      u.lang = "it-IT";
-      u.pitch = 1.15;
-      u.rate = 1.0;
-      u.onstart = () => { staParlando = true; };
-      u.onend = () => { staParlando = false; };
+      u.lang = "it-IT"; u.pitch = 1.15;
+      u.onstart = () => staParlando = true;
+      u.onend = () => staParlando = false;
       window.speechSynthesis.speak(u);
     }
 
-    // --- 2. DATASET 3 MODALITÀ (SIMBOLI, NUMERI, CODING) ---
     const datiGioco = {
       simboli: [
-        { seq: ["🍎", "🍌", "🍎", "🍌", "?"], ans: "🍎", opts: ["🍎", "🍇", "🍊"], testo: "MELA, BANANA, MELA, BANANA... COSA VIENE DOPO?", voce: "Mela, banana, mela, banana... quale frutto viene dopo?" },
-        { seq: ["🔺", "🔺", "🟦", "🔺", "🔺", "?"], ans: "🟦", opts: ["🔺", "🟡", "🟦"], testo: "DUE TRIANGOLI E UN QUADRATO, DUE TRIANGOLI E...", voce: "Due triangoli e un quadrato, due triangoli e..." },
-        { seq: ["☀️", "🌙", "⭐", "☀️", "?", "⭐"], ans: "🌙", opts: ["☁️", "🌙", "☀️"], testo: "INDOVINA IL SIMBOLO MANCANTE AL CENTRO!", voce: "Sole, luna, stella, sole... quale simbolo manca al centro?" },
-        { seq: ["🐶", "🐱", "🐱", "🐶", "🐱", "?"], ans: "🐱", opts: ["🐶", "🐭", "🐱"], testo: "CANE, GATTO, GATTO, CANE, GATTO... CHI MANCA?", voce: "Cane, gatto, gatto, cane, gatto... chi completa la fila?" },
-        { seq: ["🌱", "🌿", "🌳", "🌱", "🌿", "?"], ans: "🌳", opts: ["🍂", "🌳", "🌸"], testo: "GERMOGLIO, PIANTINA, ALBERO... COSA SEGUE?", voce: "Germoglio, piantina, albero grande, germoglio, piantina..." },
-        { seq: ["🟥", "🟨", "🟩", "🟦", "🟥", "?"], ans: "🟨", opts: ["🟨", "🟪", "🟩"], testo: "ROSSO, GIALLO, VERDE, BLU, ROSSO... QUALE COLORE?", voce: "Rosso, giallo, verde, blu, rosso... quale colore viene dopo?" }
+        { seq: ["🍎","🍌","🍎","🍌","?"], ans: "🍎", opts: ["🍎","🍇","🍊"], testo: "MELA, BANANA, MELA, BANANA... COSA VIENE DOPO?", voce: "Mela, banana, mela, banana... quale frutto viene dopo?" },
+        { seq: ["🔺","🔺","🟦","🔺","🔺","?"], ans: "🟦", opts: ["🔺","🟡","🟦"], testo: "DUE TRIANGOLI E UN QUADRATO, DUE TRIANGOLI E...", voce: "Due triangoli e un quadrato, due triangoli e..." },
+        { seq: ["☀️","🌙","⭐","☀️","?","⭐"], ans: "🌙", opts: ["☁️","🌙","☀️"], testo: "INDOVINA IL SIMBOLO MANCANTE AL CENTRO!", voce: "Sole, luna, stella, sole... quale simbolo manca al centro?" },
+        { seq: ["🐶","🐱","🐱","🐶","🐱","?"], ans: "🐱", opts: ["🐶","🐭","🐱"], testo: "CANE, GATTO, GATTO, CANE, GATTO... CHI MANCA?", voce: "Cane, gatto, gatto, cane, gatto... chi completa la fila?" }
       ],
       numeri: [
-        { seq: ["1", "2", "3", "4", "?"], ans: "5", opts: ["6", "5", "2"], testo: "INDOVINA IL NUMERO SUCCESSIVO: 1, 2, 3, 4...", voce: "Uno, due, tre, quattro... qual è il numero successivo?" },
-        { seq: ["2", "4", "6", "8", "?"], ans: "10", opts: ["9", "7", "10"], testo: "CONTIAMO A SALTI DI DUE: 2, 4, 6, 8...", voce: "Contiamo a salti di due: due, quattro, sei, otto... e poi?" },
-        { seq: ["10", "20", "?", "40", "50"], ans: "30", opts: ["25", "30", "35"], testo: "QUALE DECINA MANCA TRA 20 E 40?", voce: "Dieci, venti... quale numero manca prima di quaranta?" },
-        { seq: ["10", "9", "8", "7", "?"], ans: "6", opts: ["6", "5", "8"], testo: "CONTO ALLA ROVESCIA SPAZIALE: 10, 9, 8, 7...", voce: "Conto alla rovescia spaziale: dieci, nove, otto, sette..." },
-        { seq: ["5", "10", "15", "?", "25"], ans: "20", opts: ["18", "20", "30"], testo: "TABELLINA DEL 5: 5, 10, 15... QUALE NUMERO MANCA?", voce: "Cinque, dieci, quindici... quale numero manca al centro?" },
-        { seq: ["1", "3", "5", "7", "?"], ans: "9", opts: ["8", "9", "10"], testo: "NUMERI DISPARI: 1, 3, 5, 7... QUAL È IL PROSSIMO?", voce: "Numeri dispari: uno, tre, cinque, sette... qual è il prossimo?" }
+        { seq: ["1","2","3","4","?"], ans: "5", opts: ["6","5","2"], testo: "INDOVINA IL NUMERO SUCCESSIVO: 1, 2, 3, 4...", voce: "Uno, due, tre, quattro... qual è il numero successivo?" },
+        { seq: ["2","4","6","8","?"], ans: "10", opts: ["9","7","10"], testo: "CONTIAMO A SALTI DI DUE: 2, 4, 6, 8...", voce: "Contiamo a salti di due: due, quattro, sei, otto... e poi?" },
+        { seq: ["10","20","?","40","50"], ans: "30", opts: ["25","30","35"], testo: "QUALE DECINA MANCA TRA 20 E 40?", voce: "Dieci, venti... quale numero manca prima di quaranta?" },
+        { seq: ["10","9","8","7","?"], ans: "6", opts: ["6","5","8"], testo: "CONTO ALLA ROVESCIA: 10, 9, 8, 7...", voce: "Conto alla rovescia: dieci, nove, otto, sette..." }
       ],
       coding: [
-        { seq: ["⬆️", "➡️", "⬆️", "➡️", "?"], ans: "⬆️", opts: ["⬆️", "⬇️", "⬅️"], testo: "ALGORITMO DI VOLO: SU, DESTRA, SU, DESTRA...", voce: "Algoritmo di volo: su, destra, su, destra... quale comando segue?" },
-        { seq: ["🚀", "➡️", "➡️", "🚀", "➡️", "?"], ans: "➡️", opts: ["⬅️", "➡️", "⬇️"], testo: "COMPLETA IL CODICE DEL RAZZO DI CODY!", voce: "Razzo, destra, destra, razzo, destra... quale freccia manca?" },
-        { seq: ["⬆️", "⬆️", "⬇️", "⬆️", "?", "⬇️"], ans: "⬆️", opts: ["⬇️", "⬆️", "➡️"], testo: "RIPARAZIONE CODICE: TROVA L'ISTRUZIONE MANCANTE!", voce: "Su, su, giù, su... quale freccia manca per riparare il codice?" },
-        { seq: ["⬅️", "⬆️", "➡️", "⬇️", "⬅️", "?"], ans: "⬆️", opts: ["⬆️", "⬇️", "⬅️"], testo: "ROTAZIONE COMPLETA: SINISTRA, SU, DESTRA, GIÙ...", voce: "Sinistra, su, destra, giù, sinistra... qual è il comando successivo?" },
-        { seq: ["🟢", "🟢", "🔴", "🟢", "🟢", "?"], ans: "🔴", opts: ["🟢", "🟡", "🔴"], testo: "SEMAFORO LOGICO: DUE VERDI E UN ROSSO...", voce: "Due segnali verdi e un rosso, due segnali verdi e..." },
-        { seq: ["1️⃣", "⬆️", "2️⃣", "⬇️", "3️⃣", "?"], ans: "⬆️", opts: ["⬇️", "⬆️", "➡️"], testo: "CODICE MISTO: 1 SU, 2 GIÙ, 3...", voce: "Uno su, due giù, tre... quale freccia completa il codice?" }
+        { seq: ["⬆️","➡️","⬆️","➡️","?"], ans: "⬆️", opts: ["⬆️","⬇️","⬅️"], testo: "ALGORITMO DI VOLO: SU, DESTRA, SU, DESTRA...", voce: "Algoritmo di volo: su, destra, su, destra... quale comando segue?" },
+        { seq: ["🚀","➡️","➡️","🚀","➡️","?"], ans: "➡️", opts: ["⬅️","➡️","⬇️"], testo: "COMPLETA IL CODICE DEL RAZZO DI CODY!", voce: "Razzo, destra, destra, razzo, destra... quale freccia manca?" },
+        { seq: ["⬆️","⬆️","⬇️","⬆️","?","⬇️"], ans: "⬆️", opts: ["⬇️","⬆️","➡️"], testo: "RIPARAZIONE CODICE: TROVA L'ISTRUZIONE MANCANTE!", voce: "Su, su, giù, su... quale freccia manca per riparare il codice?" },
+        { seq: ["🟢","🟢","🔴","🟢","🟢","?"], ans: "🔴", opts: ["🟢","🟡","🔴"], testo: "SEMAFORO LOGICO: DUE VERDI E UN ROSSO...", voce: "Due segnali verdi e un rosso, due segnali verdi e..." }
       ]
     };
 
-    // --- 3. LOGICA DI GIOCO ---
     function caricaLivello() {
       completato = false;
       const lista = datiGioco[modalita];
       const item = lista[indice % lista.length];
-
       document.getElementById("clue-text").textContent = modalita.toUpperCase() + " • LIVELLO " + ((indice % lista.length) + 1) + " DI " + lista.length;
       document.getElementById("cody-msg").textContent = item.testo;
       voceCorrente = item.voce;
 
       const seqRow = document.getElementById("sequence-row");
       const optRow = document.getElementById("options-row");
-      seqRow.innerHTML = "";
-      optRow.innerHTML = "";
+      seqRow.innerHTML = ""; optRow.innerHTML = "";
 
-      item.seq.forEach(simbolo => {
-        const slot = document.createElement("div");
-        if (simbolo === "?") {
-          slot.className = "seq-slot target";
-          slot.id = "target-slot";
-          slot.textContent = "?";
-        } else {
-          slot.className = "seq-slot";
-          slot.textContent = simbolo;
-        }
-        seqRow.appendChild(slot);
+      item.seq.forEach(s => {
+        const d = document.createElement("div");
+        d.className = s === "?" ? "seq-slot target" : "seq-slot";
+        if (s === "?") d.id = "target-slot";
+        d.textContent = s;
+        seqRow.appendChild(d);
       });
 
-      item.opts.forEach(opzione => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn";
-        btn.type = "button";
-        btn.textContent = opzione;
-        btn.addEventListener("click", () => verificaRisposta(opzione, btn, item));
-        optRow.appendChild(btn);
+      item.opts.forEach(o => {
+        const b = document.createElement("button");
+        b.className = "opt-btn"; b.type = "button"; b.textContent = o;
+        b.onclick = () => {
+          if (completato) return;
+          if (o === item.ans) {
+            completato = true; stelle++;
+            document.getElementById("stars").textContent = stelle;
+            const t = document.getElementById("target-slot");
+            t.textContent = o; t.className = "seq-slot done";
+            document.getElementById("cody-msg").textContent = "BRAVISSIMO! SEQUENZA COMPLETATA!";
+            esulta = true;
+            parla("Bravissimo! Hai completato la sequenza!");
+            setTimeout(() => { indice++; caricaLivello(); }, 2200);
+          } else {
+            b.classList.add("wrong");
+            setTimeout(() => b.classList.remove("wrong"), 350);
+            document.getElementById("cody-msg").textContent = "OPS! OSSERVA BENE LO SCHEMA E RIPROVA!";
+            parla("Ops! Osserva bene lo schema e riprova!");
+          }
+        };
+        optRow.appendChild(b);
       });
-
       parla(voceCorrente);
     }
 
-    function verificaRisposta(scelta, btn, item) {
-      if (completato) return;
-
-      if (scelta === item.ans) {
-        completato = true;
-        stelle++;
-        document.getElementById("stars").textContent = stelle;
-
-        const target = document.getElementById("target-slot");
-        target.textContent = scelta;
-        target.classList.remove("target");
-        target.classList.add("done");
-
-        document.getElementById("cody-msg").textContent = "BRAVISSIMO! SEQUENZA COMPLETATA!";
-        esulta = true;
-        parla("Bravissimo! Hai completato la sequenza!");
-
-        setTimeout(() => {
-          indice++;
-          caricaLivello();
-        }, 2200);
-      } else {
-        btn.classList.add("wrong");
-        setTimeout(() => btn.classList.remove("wrong"), 350);
-        document.getElementById("cody-msg").textContent = "OPS! OSSERVA BENE LO SCHEMA E RIPROVA!";
-        parla("Ops! Osserva bene lo schema e riprova!");
-      }
-    }
-
-    const codyBox = document.getElementById("cody-3d-box");
     document.querySelectorAll(".btn-mode").forEach(btn => {
-      btn.addEventListener("click", () => {
+      btn.onclick = () => {
         document.querySelectorAll(".btn-mode").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
-        modalita = btn.dataset.mode;
-        indice = 0;
-        caricaLivello();
-      });
+        modalita = btn.dataset.mode; indice = 0; caricaLivello();
+      };
     });
-
-    document.getElementById("btn-listen").addEventListener("click", () => parla(voceCorrente));
-    codyBox.addEventListener("click", () => parla(voceCorrente));
-    document.getElementById("btn-next").addEventListener("click", () => {
-      indice++;
-      caricaLivello();
-    });
+    document.getElementById("btn-listen").onclick = () => parla(voceCorrente);
+    codyBox.onclick = () => parla(voceCorrente);
+    document.getElementById("btn-next").onclick = () => { indice++; caricaLivello(); };
 
     caricaLivello();
-    // --- 4. CARICAMENTO DINAMICO THREE.JS (0.160.0) E CODY 3D ---
     const s = document.createElement("script");
     s.src = ["https:/", "cdnjs." + "cloudflare.com", "ajax", "libs", "three.js", "0.160.0", "three.min.js"].join("/");
     s.onload = function() {
       const scene = new THREE.Scene();
       const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
       camera.position.set(0, 0.35, 4.1);
-
       const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-      renderer.setSize(78, 78);
-      renderer.setPixelRatio(window.devicePixelRatio);
+      renderer.setSize(78, 78); renderer.setPixelRatio(window.devicePixelRatio);
       codyBox.appendChild(renderer.domElement);
-
-      const light = new THREE.DirectionalLight(0xffffff, 1.3);
-      light.position.set(3, 5, 5);
-      scene.add(light);
-      scene.add(new THREE.AmbientLight(0x38bdf8, 0.55));
-
+      const light = new THREE.DirectionalLight(0xffffff, 1.3); light.position.set(3, 5, 5);
+      scene.add(light, new THREE.AmbientLight(0x38bdf8, 0.55));
       const cody = new THREE.Group();
       const matBlu = new THREE.MeshStandardMaterial({ color: 0x1e73be, roughness: 0.3 });
-      const matVisiera = new THREE.MeshStandardMaterial({ color: 0x0b1120, roughness: 0.2 });
-      const matOcchi = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
-
-      const testa = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.2, 1.2), matBlu);
-      testa.position.y = 0.45;
-      cody.add(testa);
-
-      const visiera = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.65, 0.1), matVisiera);
-      visiera.position.set(0, 0.45, 0.58);
-      cody.add(visiera);
-
-      const occhioGeo = new THREE.SphereGeometry(0.15, 16, 16);
-      const occhioSx = new THREE.Mesh(occhioGeo, matOcchi);
-      occhioSx.position.set(-0.33, 0.5, 0.64);
-      const occhioDx = new THREE.Mesh(occhioGeo, matOcchi);
-      occhioDx.position.set(0.33, 0.5, 0.64);
-      cody.add(occhioSx, occhioDx);
-
-      const asta = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.4), matBlu);
-      asta.position.set(0, 1.22, 0);
-      const sferaAnt = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xe67e22 }));
-      sferaAnt.position.set(0, 1.48, 0);
-      cody.add(asta, sferaAnt);
-
-      const busto = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.5, 0.85, 16), matBlu);
-      busto.position.y = -0.6;
-      cody.add(busto);
-
+      const testa = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.2, 1.2), matBlu); testa.position.y = 0.45;
+      const visiera = new THREE.Mesh(new THREE.BoxGeometry(1.25, 0.65, 0.1), new THREE.MeshStandardMaterial({ color: 0x0b1120 })); visiera.position.set(0, 0.45, 0.58);
+      const occhioGeo = new THREE.SphereGeometry(0.15, 16, 16), matOcchi = new THREE.MeshBasicMaterial({ color: 0x38bdf8 });
+      const oSx = new THREE.Mesh(occhioGeo, matOcchi); oSx.position.set(-0.33, 0.5, 0.64);
+      const oDx = new THREE.Mesh(occhioGeo, matOcchi); oDx.position.set(0.33, 0.5, 0.64);
+      const asta = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.4), matBlu); asta.position.set(0, 1.22, 0);
+      const sfera = new THREE.Mesh(new THREE.SphereGeometry(0.18, 16, 16), new THREE.MeshBasicMaterial({ color: 0xe67e22 })); sfera.position.set(0, 1.48, 0);
+      const busto = new THREE.Mesh(new THREE.CylinderGeometry(0.65, 0.5, 0.85, 16), matBlu); busto.position.y = -0.6;
+      cody.add(testa, visiera, oSx, oDx, asta, sfera, busto);
       scene.add(cody);
 
       let velSalto = 0;
-      function animazione3D() {
-        requestAnimationFrame(animazione3D);
+      function loop() {
+        requestAnimationFrame(loop);
         const t = Date.now() * 0.004;
         if (esulta) {
           if (velSalto === 0 && cody.position.y === 0) velSalto = 0.24;
-          cody.position.y += velSalto;
-          velSalto -= 0.022;
-          cody.rotation.y += 0.18;
-          if (cody.position.y <= 0) {
-            cody.position.y = 0;
-            cody.rotation.y = 0;
-            velSalto = 0;
-            esulta = false;
-          }
-        } else {
-          cody.position.y = Math.sin(t) * 0.08;
-        }
-        if (staParlando) {
-          testa.rotation.z = Math.sin(t * 7) * 0.12;
-          sferaAnt.scale.setScalar(1 + Math.sin(t * 10) * 0.35);
-        } else {
-          testa.rotation.z *= 0.85;
-          sferaAnt.scale.setScalar(1);
-        }
+          cody.position.y += velSalto; velSalto -= 0.022; cody.rotation.y += 0.18;
+          if (cody.position.y <= 0) { cody.position.y = 0; cody.rotation.y = 0; velSalto = 0; esulta = false; }
+        } else { cody.position.y = Math.sin(t) * 0.08; }
+        if (staParlando) { testa.rotation.z = Math.sin(t * 7) * 0.12; sfera.scale.setScalar(1 + Math.sin(t * 10) * 0.35); }
+        else { testa.rotation.z *= 0.85; sfera.scale.setScalar(1); }
         renderer.render(scene, camera);
       }
-      animazione3D();
+      loop();
     };
     document.head.appendChild(s);
   </script>
